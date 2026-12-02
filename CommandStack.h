@@ -18,7 +18,7 @@ class CommandStack{
     bool pop(Command& out);
     bool peek(Command& out)const;
     bool isEmpty() const;
-    bool getSize()const;
+    int getSize()const;
     void clear();
     void display()const;
     private:
