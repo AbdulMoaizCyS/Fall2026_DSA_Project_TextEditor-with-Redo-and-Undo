@@ -1,5 +1,6 @@
 #include"CommandStack.h"
 #include<iostream>
+using namespace std;
 CommandStack::CommandStack(){
     top = nullptr;
     size = 0;
@@ -47,7 +48,7 @@ void CommandStack::display()const{
     CommandNode* cur = top;
     while(cur!= nullptr){
         cout<<"  "<<cur->data.typeName()
-            <<"line "<<cur->data.lineno
+            <<" line "<<cur->data.lineno
             <<" old=\""<<cur->data.oldText<<"\""
             <<" new=\""<<cur->data.newText<<"\"\n";
             cur = cur->next;

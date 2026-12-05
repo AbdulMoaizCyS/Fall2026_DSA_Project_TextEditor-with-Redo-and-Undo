@@ -1,16 +1,15 @@
 #ifndef COMMAND_H
 #define COMMAND_H
 #include <string>
-using namespace std;
 enum CommandType {insert_cmd,edit_cmd,delete_cmd};
 class Command {
     public:
     CommandType type;
     int lineno;
-    string oldText;
-    string newText;
+    std::string oldText;
+    std::string newText;
     Command();
-    Command(CommandType t,int line,const string& oldT,const string& newT);
-    string typeName() const;
+    Command(CommandType t,int line,const std::string& oldT,const std::string& newT);
+    std::string typeName() const;
 };
 #endif

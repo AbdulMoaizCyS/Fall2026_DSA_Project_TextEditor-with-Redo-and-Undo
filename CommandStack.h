@@ -14,6 +14,8 @@ class CommandStack{
     public:
     CommandStack();
     ~CommandStack();
+    CommandStack(const CommandStack&) = delete;
+    CommandStack& operator=(const CommandStack&) = delete;
     void push(const Command& c);
     bool pop(Command& out);
     bool peek(Command& out)const;
