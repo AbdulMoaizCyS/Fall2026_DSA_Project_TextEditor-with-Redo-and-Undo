@@ -37,6 +37,8 @@ public:
 
     void Display();
 
+    void Clear();
+
     int GetTotal();
 };
 
