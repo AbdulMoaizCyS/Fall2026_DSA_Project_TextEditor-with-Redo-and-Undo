@@ -28,15 +28,16 @@ public:
 
     // Replaces line, saves the OLD text in oldLine (for undo)
     bool Edit_line(int index, const std::string& newLine, std::string& oldLine);
+    bool Edit_line(int index, const std::string& newLine);
 
     // Deletes line, saves the deleted text in oldLine (for undo)
     bool Delete_line(int index, std::string& oldLine);
 
-    string Get_line(int index, std::string& line);
+    bool Get_line(int index, std::string& line);
 
     void Display();
 
-    int getTotal();
+    int GetTotal();
 };
 
 #endif
