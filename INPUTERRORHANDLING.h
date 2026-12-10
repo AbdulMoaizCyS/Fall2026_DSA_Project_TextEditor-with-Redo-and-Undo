@@ -4,7 +4,7 @@
 class ERROR_HANDLER {
 public:
     
-    int Error_check(int min, int max);
+    int ErrorCheck(int min, int max);
 };
 
 #endif
