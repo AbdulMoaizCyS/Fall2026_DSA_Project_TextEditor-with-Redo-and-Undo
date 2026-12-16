@@ -12,7 +12,7 @@ class UndoRedo {
     bool CanRedo() const;
     void Show() const;
     private:
-    CommandStack UndoStack;
-    CommandStack RedoStack;
+    CommandStack undoStack;
+    CommandStack redoStack;
 };
 #endif
