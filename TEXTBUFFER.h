@@ -1,141 +1,45 @@
-#include "TEXTBUFFER.h"
-#include <iostream>
-using namespace std;
+#ifndef TEXTBUFFER_H
+#define TEXTBUFFER_H
 
-TEXT_BUFFER::TEXT_BUFFER() {
-    head = nullptr;
-    tail = nullptr;
-    Totalentries = 0;
-}
+#include <string>
 
-TEXT_BUFFER::~TEXT_BUFFER() {
-    Clear();
-}
+struct Node {
+    std::string line;
+    Node* next;
+    Node* prev;
+};
 
-void TEXT_BUFFER::Clear() {
-    Node* current = head;
-    while (current != nullptr) {
-        Node* nextNode = current->next;
-        delete current;
-        current = nextNode;
-    }
-    head = nullptr;
-    tail = nullptr;
-    Totalentries = 0;
-}
+// Line numbers start from 1.
+class TEXT_BUFFER {
+    Node* head;
+    Node* tail;
+    int Totalentries;
 
-bool TEXT_BUFFER::Insert_line_at(int n, const string& line) {
-    if (n < 1 || n > Totalentries + 1) {
-        return false;                     // no cout here, the caller prints its own message
-    }
+public:
+    TEXT_BUFFER();
+    ~TEXT_BUFFER();
 
-    Node* newNode = new Node();
-    newNode->line = line;
-    newNode->next = nullptr;
-    newNode->prev = nullptr;
+    // no copying (would cause a double delete)
+    TEXT_BUFFER(const TEXT_BUFFER&) = delete;
+    TEXT_BUFFER& operator=(const TEXT_BUFFER&) = delete;
 
-    if (n == 1) {                         // insert at the front
-        newNode->next = head;
-        if (head != nullptr) {
-            head->prev = newNode;
-        }
-        head = newNode;
-        if (tail == nullptr) {            // list was empty
-            tail = newNode;
-        }
-    } else {                              // insert after line n-1
-        Node* current = head;
-        for (int i = 0; i < n - 2; i++) {
-            current = current->next;
-        }
-        newNode->next = current->next;
-        newNode->prev = current;
-        if (current->next != nullptr) {
-            current->next->prev = newNode;
-        }
-        current->next = newNode;
-        if (newNode->next == nullptr) {   // inserted at the end
-            tail = newNode;
-        }
-    }
+    // Valid n: 1 to Totalentries + 1
+    bool Insert_line_at(int n, const std::string& line);
 
-    Totalentries++;
-    return true;
-}
+    // Replaces line, saves the OLD text in oldLine (for undo)
+    bool Edit_line(int index, const std::string& newLine, std::string& oldLine);
+    bool Edit_line(int index, const std::string& newLine);
 
-bool TEXT_BUFFER::Edit_line(int index, const string& newLine, string& oldLine) {
-    if (index < 1 || index > Totalentries) {
-        return false;
-    }
+    // Deletes line, saves the deleted text in oldLine (for undo)
+    bool Delete_line(int index, std::string& oldLine);
 
-    Node* current = head;
-    for (int i = 0; i < index - 1; i++) {
-        current = current->next;
-    }
-    oldLine = current->line;
-    current->line = newLine;
-    return true;
-}
+    std::string Get_line(int index);
 
-bool TEXT_BUFFER::Delete_line(int index, string& oldLine) {
-    if (index < 1 || index > Totalentries) {
-        return false;
-    }
+    void Display();
 
-    Node* current = head;
-    for (int i = 0; i < index - 1; i++) {
-        current = current->next;
-    }
-    oldLine = current->line;
+    void Clear();
 
-    if (current->prev != nullptr) {
-        current->prev->next = current->next;
-    } else {
-        head = current->next;
-    }
+    int GetTotal();
+};
 
-    if (current->next != nullptr) {
-        current->next->prev = current->prev;
-    } else {
-        tail = current->prev;
-    }
-
-    delete current;
-    Totalentries--;
-    return true;
-}
-
-bool TEXT_BUFFER::Edit_line(int index, const string& newLine) {
-    string dummy;
-    return Edit_line(index, newLine, dummy);
-}
-
-string TEXT_BUFFER::Get_line(int index) {
-    if (index < 1 || index > Totalentries) {
-        return "";                        // bad line number gives an empty string
-    }
-
-    Node* current = head;
-    for (int i = 0; i < index - 1; i++) {
-        current = current->next;
-    }
-    return current->line;
-}
-
-void TEXT_BUFFER::Display() {
-    if (Totalentries == 0) {
-        cout << "Buffer is Empty" << endl;
-        return;
-    }
-    Node* current = head;
-    int num = 1;
-    while (current != nullptr) {
-        cout << num << ": " << current->line << endl;
-        current = current->next;
-        num++;
-    }
-}
-
-int TEXT_BUFFER::GetTotal() {
-    return Totalentries;
-}
+#endif
