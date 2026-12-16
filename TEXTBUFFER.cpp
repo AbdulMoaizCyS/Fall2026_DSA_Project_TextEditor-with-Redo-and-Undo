@@ -110,7 +110,7 @@ bool TEXT_BUFFER::Edit_line(int index, const string& newLine) {
     return Edit_line(index, newLine, dummy);
 }
 
-bool TEXT_BUFFER::Get_line(int index, string& line) {
+string TEXT_BUFFER::Get_line(int index, string& line) {
     if (index < 1 || index > Totalentries) {
         return false;
     }
