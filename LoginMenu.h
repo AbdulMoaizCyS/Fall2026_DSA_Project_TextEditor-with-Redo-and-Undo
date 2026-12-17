@@ -1,26 +1,30 @@
-#ifndef LOGINMENU_H
-#define LOGINMENU_H
+#ifndef USERTABLE_H
+#define USERTABLE_H
 #include <string>
-#include "INPUTERRORHANDLING.h"
-#include "UserTable.h"
 
-class LoginMenu{
-    ERROR_HANDLER e;
-    UserTable users;               
-    std::string loggedInUser;
-    std::string loggedInRole;
+struct UserNode{
+    std::string username;
+    std::string password;
+    std::string role;
+    UserNode* next;
+};
 
-    void DisplayOptions();
-    bool Login();
-    void Register();
-    bool IsValidUsername(const std::string& username);
-    bool IsValidPassword(const std::string& password);
+class UserTable{
+    static const int SIZE = 10;
+    UserNode* buckets[SIZE];
+    static const std::string FileName;
+
+    int HashFunction(const std::string& username);
 
     public:
-        bool run();                
-        std::string GetUsername();
-        std::string GetRole();
-        UserTable& GetUsers();
+        UserTable();
+        bool AddUser(const std::string& username, const std::string& password, const std::string& role);
+        UserNode* FindUser(const std::string& username);
+        bool DeleteUser(const std::string& username);
+        void DisplayAll();
+        bool SaveToFile();
+        bool LoadFromFile();
+        ~UserTable();
 };
 
 #endif
