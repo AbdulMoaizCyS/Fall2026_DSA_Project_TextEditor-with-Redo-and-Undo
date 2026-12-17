@@ -47,11 +47,17 @@ bool LoginMenu::Login(){
             std::cout << "INPUT ERROR! PLEASE TRY AGAIN!\n";
             continue;         
         }
+        if(username.empty()){
+            return false;
+        }
         std::cout << "PASSWORD: ";
         if(!std::getline(std::cin, password)){
             std::cin.clear();
             std::cout << "INPUT ERROR! PLEASE TRY AGAIN!\n";
             continue;
+        }
+        if(password.empty()){
+            return false;
         }
         break;
     }
@@ -118,7 +124,7 @@ bool LoginMenu::run(){
     int choice;
     do{
         DisplayOptions();
-        choice = e.ErrorCheck(1, 3);
+        choice = e.Error_check(1, 3);
 
         if(choice == 1){
             if(Login()){
