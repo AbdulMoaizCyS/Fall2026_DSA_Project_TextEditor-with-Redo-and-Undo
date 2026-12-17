@@ -155,7 +155,7 @@ bool UserMenu::IsValidFileName(const std::string& name){
 }
 
 bool UserMenu::WriteToFile(const std::string& name){
-    std::ofstream out(MakeFileName(name).c_str(),std::ios::app);
+    std::ofstream out(MakeFileName(name).c_str());
     if(!out){
         return false;
     }
