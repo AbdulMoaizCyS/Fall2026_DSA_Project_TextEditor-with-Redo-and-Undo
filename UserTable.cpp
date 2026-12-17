@@ -126,7 +126,7 @@ void UserTable::DisplayAll(){
 
 bool UserTable::SaveToFile(){
 
-    std::ofstream file(FileName);
+    std::ofstream file(FileName,std::ios::app);
 
     if(!file){
         return false;
