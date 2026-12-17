@@ -1,11 +1,11 @@
 #ifndef LOGINMENU_H
 #define LOGINMENU_H
 #include <string>
-#include "InputErrorHandling.h"
+#include "INPUTERRORHANDLING.h"
 #include "UserTable.h"
 
 class LoginMenu{
-    ErrorHandler e;
+    ERROR_HANDLER e;
     UserTable users;               
     std::string loggedInUser;
     std::string loggedInRole;
