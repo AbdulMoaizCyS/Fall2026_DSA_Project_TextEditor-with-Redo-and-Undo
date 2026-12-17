@@ -6,7 +6,7 @@ Built as the CS-222 Data Structures & Algorithms semester project at GIKI.
 - Insert, edit, append and delete lines of text
 - Display all lines with line numbers
 - Undo and redo for every insert, edit, append and delete
-- Save and open text files, with a warning about unsaved changes
+- Save and open text files
 - Login system with Editor and Admin roles
 - Sort lines alphabetically
 - Bracket checker for (), {} and []
