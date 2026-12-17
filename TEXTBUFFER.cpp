@@ -110,17 +110,16 @@ bool TEXT_BUFFER::Edit_line(int index, const string& newLine) {
     return Edit_line(index, newLine, dummy);
 }
 
-string TEXT_BUFFER::Get_line(int index, string& line) {
+string TEXT_BUFFER::Get_line(int index) {
     if (index < 1 || index > Totalentries) {
-        return false;
+        return "";                        // bad line number gives an empty string
     }
 
     Node* current = head;
     for (int i = 0; i < index - 1; i++) {
         current = current->next;
     }
-    line = current->line;
-    return true;
+    return current->line;
 }
 
 void TEXT_BUFFER::Display() {
