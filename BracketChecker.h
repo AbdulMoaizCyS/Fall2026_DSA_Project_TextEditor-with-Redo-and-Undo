@@ -1,7 +1,7 @@
 #ifndef BRACKETCHECKER_H
 #define BRACKETCHECKER_H
 
-#include "TEXTBUFFER.h"   // Member A (replace with filename)
+#include "TEXTBUFFER.h"   
 
 const int BRACKET_MAX = 1000;
 
