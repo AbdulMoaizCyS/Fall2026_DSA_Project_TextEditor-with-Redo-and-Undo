@@ -38,3 +38,4 @@ void RecentFiles::display() {
         cout << i + 1 << ". " << files[idx] << endl;
     }
 }
+
