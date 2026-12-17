@@ -3,7 +3,7 @@
 #include<string>
 #include<cctype>
 
-int ErrorHandler::Error_check(int min, int max){
+int ERROR_HANDLER::Error_check(int min, int max){
 
     bool valid;
     int number=0;
