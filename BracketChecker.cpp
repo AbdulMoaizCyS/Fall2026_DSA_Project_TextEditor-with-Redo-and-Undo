@@ -72,3 +72,4 @@ void runBracketChecker(TEXT_BUFFER& buf) {
         cout << "Problem found on line " << result << endl;
     }
 }
+
